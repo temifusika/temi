@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://temifusika.com/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://temifusika.com/og-image.png</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://temifusika.com/poster.jpg</video:thumbnail_loc>
+      <video:title>Forty-two seconds, every layer</video:title>
+      <video:description>A 42-second film of Temi Ogunfusika's work, from brand to backend.</video:description>
+      <video:content_loc>https://temifusika.com/film.mp4</video:content_loc>
+      <video:duration>42</video:duration>
+    </video:video>
+  </url>
+  <url><loc>https://temifusika.com/agents/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://temifusika.com/Temi_Ogunfusika_Tech_Pack.pdf</loc><lastmod>2026-11-01</lastmod></url>
+</urlset>
