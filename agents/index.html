@@ -2875,7 +2875,7 @@ function notifyBlocked(a) {
 function updateChrome() {
   const nb = blockedCount();
   document.title = nb ? `(${nb}) ${BRAND.title}` : BRAND.title;
-  const n = AG.size, src = (STATE && STATE.sources) || {};
+  const n = [...AG.values()].filter((g) => !/:temi$/.test(g.id || (g.a && g.a.id) || '')).length, src = (STATE && STATE.sources) || {};
   const parts = [BRAND.place, `${n} agent${n === 1 ? '' : 's'}`].filter(Boolean);
   if (src.sessions != null) parts.push(`${src.sessions} session${src.sessions === 1 ? '' : 's'}`);
   if (THEME.subtitle) parts.push(THEME.subtitle()); else parts.push(`Herdr ${src.herdr ? 'on' : 'off'}`);
@@ -3286,7 +3286,7 @@ function liveOf(id) { const k = (window.TEAM_KEYS || {})[id]; const s = snap(); 
 function counts() {
   const A = stateAgents(), s = snap();
   let issues = 0; if (s && s.agents) for (const v of Object.values(s.agents)) issues += v.openReviews || 0;
-  return { agents: A.length, waiting: (window.TEAM_WAITING || []).length, issues, queue: s && s.meta ? s.meta.queued : 0 };
+  return { agents: A.filter((x) => x.cast !== 'temi').length, waiting: (window.TEAM_WAITING || []).length, issues, queue: s && s.meta ? s.meta.queued : 0 };
 }
 function drawTabs() {
   const c = counts();

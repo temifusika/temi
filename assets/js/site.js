@@ -1,8 +1,9 @@
-// One brief in. Every layer out. Light, glass, six layers, and wheels that keep turning.
+// 15 years a buyer. Now the builder. Light, glass, six layers, and wheels that keep turning.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t;
 const ease = t => { t = clamp(t); return t * t * (3 - 2 * t); }, eOut = t => 1 - Math.pow(1 - clamp(t), 3);
 const eB = t => { t = clamp(t); const c = 1.70158; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+const fmt = n => Math.round(n).toLocaleString('en-GB');
 const P = (t, a, d) => clamp((t - a) / d);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SPEC = ['#FF3B30', '#FF9500', '#FFCC00', '#34C759', '#0A84FF', '#8E5CF7'];
@@ -164,7 +165,7 @@ function runCard(k, lt) {
     else if (kind === 'fill') { el.firstElementChild.style.transform = `scaleX(${eOut(p)})`; el.classList.toggle('done', p > .5); }
     else if (kind === 'bar') { el.style.transform = `scaleX(${eOut(p)})`; }
     else if (kind === 'type') { const f = el.dataset.full, n = Math.round(f.length * p); if (el.textContent.length !== n) el.textContent = f.slice(0, n); }
-    else if (kind === 'count') { el.textContent = Math.round(+el.dataset.n * eOut(p)) + (p >= 1 ? el.dataset.s || '' : ''); }
+    else if (kind === 'count') { el.textContent = fmt(+el.dataset.n * eOut(p)) + (p >= 1 ? el.dataset.s || '' : ''); }
     else if (kind === 'flip') { const done = p >= 1, c = el.dataset.c; el.className = done ? 'ok' + (c ? ' ' + c : '') : 'ok wait'; el.textContent = done ? (c ? 'pass' : 'merged') : el.dataset.wait; }
   }
   const card = cards[k];
@@ -248,13 +249,13 @@ function workDraw() {
   });
   // a ray into the card that is centred
   const mid = wcases.reduce((b, c) => { const cr = c.getBoundingClientRect(); const dd = Math.abs(cr.left + cr.width / 2 - W / 2); return dd < b.d ? { d: dd, c } : b; }, { d: 1e9 }).c;
-  if (mid) { const cr = mid.getBoundingClientRect(), col = getComputedStyle(mid).getPropertyValue('--c').trim(), cc = { 'var(--g)': SPEC[3], 'var(--o)': SPEC[1], 'var(--b)': SPEC[4], 'var(--r)': SPEC[0] }[col] || SPEC[3]; const a = clamp(1 - Math.abs(cr.left + cr.width / 2 - W / 2) / (W * .35)) * clamp((H * .4 - r.top) / (H * .4)) * clamp(r.bottom / H); ray(-40, cr.top - 60, cr.left + 4, cr.top + cr.height * .35, cc, a * .9, .8); }
+  if (mid) { const cr = mid.getBoundingClientRect(), col = getComputedStyle(mid).getPropertyValue('--c').trim(), cc = SPEC.find(h => h.toLowerCase() === col.toLowerCase()) || { 'var(--g)': SPEC[3], 'var(--o)': SPEC[1], 'var(--b)': SPEC[4], 'var(--r)': SPEC[0] }[col] || SPEC[3]; const a = clamp(1 - Math.abs(cr.left + cr.width / 2 - W / 2) / (W * .35)) * clamp((H * .4 - r.top) / (H * .4)) * clamp(r.bottom / H); ray(-40, cr.top - 60, cr.left + 4, cr.top + cr.height * .35, cc, a * .9, .8); }
 }
 
 // ---------- brief ----------
 const BRIEFS = [
-  { q: 'Build a carbon reporting platform UK suppliers can prove in a tender.', rows: ['Name, mark and voice: “checked”, never “verified”', 'Evidence ledger, plan writer, PDF and Word statements', 'Row-level security per company; a second person checks', 'Vertex AI reads bills; a person confirms every value', 'London region, nightly backups, Sentry on every job', 'Fast static pages, an estimator, structured data'], built: ['Built: Scopterra', 'https://scopterra.com'] },
-  { q: 'One system to run a professional-services firm, from contract to books.', rows: ['Omnistead: “The Power of One”, a brief and trademark checks', '15 suites on one record: contracts, money, tax, payroll', '150+ tables, row-level security per firm, double-entry ledger', 'AI contract review against the firm’s own risk rules', 'AWS in London as code: ECS, RDS, KMS, SES; WorkOS SSO', 'Early access open to the first UK firms'], built: ['Building: Omnistead', 'https://omnistead.io'] },
+  { q: 'Run every operation of an organisation on one shared record.', rows: ['Omnistead: “The Power of One”, one design system on every screen', 'From winning work to payroll and tax, with agents for the routine work', '900+ tables, row-level security per customer, double-entry ledger', 'Agents act on a plain instruction; a person approves', 'AWS in London as code: ECS, RDS, KMS, SES; WorkOS SSO', 'In development, early access open'], built: ['Building: Omnistead', 'https://omnistead.io'] },
+  { q: 'A Carbon Reduction Plan, done for you, from your own bills.', rows: ['Name, mark and voice: “checked”, never “verified”', 'Evidence ledger, plan writer, PDF and Word plans', 'Row-level security per organisation, 330+ database test files', 'Agents draft; fixed rules block any figure that can’t be traced', 'London region, nightly backups, Sentry on every job', 'Free plan to start; done for you, up to Enterprise'], built: ['Built: Scopterra', 'https://scopterra.com'] },
   { q: 'A trusted marketplace for event venues and vendors in Nigeria.', rows: ['Pin-and-chain mark, the Verified stamp, a launch film', 'Directory, shortlists, editors, a tested booking flow', 'Staff roles enforced in the database; NDPA 2023 terms', 'Outreach pipelines in Apps Script; branded emails', 'Edge functions, backups before every live change', 'Structured data on every listing, sitemap, 7 goals'], built: ['Built: Venuralink', 'https://venuralink.com'] },
   { q: 'A booking site for a makeup artist, enquiries straight to her inbox.', rows: ['Plum, rose and gold, real client photography only', 'Next.js 16 site, portfolio filters, Cal.com booking', 'Enquiries and bookings locked down with row-level security', 'Signed webhooks send confirmations with calendar invites', 'Vercel, logged failures, deliverability fixed', 'Fast on mobile, Open Graph image, sitemap'], built: ['Built: Fabhands', 'https://www.fabhands.co.uk'] },
 ];
@@ -326,7 +327,7 @@ function brandsDraw() {
 
 // ---------- the wheels ----------
 const DISC = ['Brand Identity', 'Design Systems', 'Next.js and React', 'TypeScript', 'PostgreSQL', 'Row-level Security', 'AI Automation', 'Vertex AI', 'AWS and CDK', 'Google Cloud', 'SEO and Search', 'Motion and 3D'];
-const OPEN = ['AI automation', 'Solutions architecture', 'Full-stack engineering', 'AI product', 'Cloud and platform', 'Digital transformation'];
+const OPEN = ['Co-founders', 'Investors', 'Design partners', 'Scopterra customers', 'Green and ESG partners', 'Advisers'];
 const wheel = $('#wheel'), disc = $('#disc'), discRings = $('#disc .rings');
 wheel.innerHTML = DISC.map(w => `<div>${w}</div>`).join('');
 const openW = $('#openwheel'); openW.insertAdjacentHTML('beforeend', OPEN.map(w => `<div>${w}</div>`).join(''));
@@ -402,8 +403,8 @@ function orbitDraw() {
 const staggers = $$('.stagger'), counts = $$('.count'), numsB = $$('.nums b'), loopLis = $$('#loop li');
 function stagDraw() {
   for (const el of staggers) { const d = visT(el); [...el.children].forEach((c, i) => { const q = d < 0 ? 0 : reduce ? 1 : eOut(d * 1.8 / .9 - i * .14); c.style.opacity = q; c.style.transform = q < 1 ? `translateY(${(1 - q) * 18}px) scale(${.95 + .05 * q})` : ''; }); }
-  counts.forEach(el => { const d = visT(el), n = +el.dataset.n; el.textContent = (d < 0 ? 0 : Math.round(n * eOut(d / 1.4))) + (d > 1.2 ? (el.dataset.s || '') : ''); });
-  numsB.forEach(el => { if (!el.dataset.n) { const mm = el.textContent.match(/^(\d+)(.*)$/); if (!mm) return; el.dataset.n = mm[1]; el.dataset.s = mm[2]; } const d = visT(el), n = +el.dataset.n; el.textContent = (d < 0 ? 0 : Math.round(n * eOut(d / 1.2))) + (d > .9 ? el.dataset.s : ''); });
+  counts.forEach(el => { const d = visT(el), n = +el.dataset.n; el.textContent = (d < 0 ? 0 : fmt(n * eOut(d / 1.4))) + (d > 1.2 ? (el.dataset.s || '') : ''); });
+  numsB.forEach(el => { if (!el.dataset.n) { const mm = el.textContent.match(/^(\d+)(.*)$/); if (!mm) return; el.dataset.n = mm[1]; el.dataset.s = mm[2]; } const d = visT(el), n = +el.dataset.n; el.textContent = (d < 0 ? 0 : fmt(n * eOut(d / 1.2))) + (d > .9 ? el.dataset.s : ''); });
   const d = loopLis.length ? visT(loopLis[0]) : -1;
   loopLis.forEach((li, i) => { const p = d < 0 ? 0 : reduce ? 1 : eOut(P(d, i * .22, .5)); li.style.setProperty('--p', p); li.style.opacity = .25 + .75 * p; });
 }
