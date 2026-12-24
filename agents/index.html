@@ -416,8 +416,9 @@ const DEFS = [
   ['omnchat', 'Omnistead', 'subagent', 'Plan', null, null],
   ['scochat', 'Scopterra', 'subagent', 'Plan', null, null],
   ['steward', 'Omnistead', 'subagent', 'explorer', 'steward', null],
-  ['watch', 'Omnistead', 'subagent', 'explorer', null, null],
+  ['watch', 'Omnistead', 'subagent', 'explorer', null, 'later'],
   ['reviewer', 'Omnistead', 'subagent', 'explorer', 'reviewer', null],
+  ['auditor', 'Omnistead', 'subagent', 'explorer', null, null],
   ['app', 'Scopterra', 'session', null, 'app', null],
   ['site', 'Scopterra', 'session', null, 'site', null],
   ['method', 'Scopterra', 'session', null, 'method', null],
@@ -425,13 +426,23 @@ const DEFS = [
   ['phasea', 'Omnistead', 'subagent', 'builder', 'phaseA', null],
   ['payroll', 'Omnistead', 'subagent', 'builder', 'payroll', null],
   ['phasep', 'Omnistead', 'subagent', 'builder', 'phaseP', null],
-  ['phases', 'Omnistead', 'subagent', 'builder', 'phaseS', 'later'],
-  ['q9', 'Omnistead', 'subagent', 'builder', 'q9', 'later'],
-  ['q1', 'Omnistead', 'subagent', 'annex', 'q1', 'later'],
-  ['q11', 'Omnistead', 'subagent', 'annex', 'q11', 'later'],
+  ['q9', 'Omnistead', 'subagent', 'builder', 'q9', null],
+  ['fivec', 'Omnistead', 'subagent', 'builder', 'fivec', null],
+  ['q1', 'Omnistead', 'subagent', 'annex', 'q1', null],
+  ['q11', 'Omnistead', 'subagent', 'annex', 'q11', null],
+  ['q5', 'Omnistead', 'subagent', 'annex', 'q5', null],
+  ['q28', 'Omnistead', 'subagent', 'annex', 'q28', null],
+  ['a2', 'Omnistead', 'subagent', 'annex', 'a2', null],
+  ['q30', 'Omnistead', 'subagent', 'annex', 'q30', null],
+  ['e3', 'Omnistead', 'subagent', 'annex', 'e3', null],
+  ['f3', 'Omnistead', 'subagent', 'annex', 'f3', null],
+  ['q28b', 'Omnistead', 'subagent', 'annex', 'q28b', null],
+  ['q31', 'Omnistead', 'subagent', 'annex', 'q31', null],
+  ['ui1', 'Omnistead', 'subagent', 'annex', 'ui1', null],
+  ['ui2', 'Omnistead', 'subagent', 'annex', 'ui2', null],
   ['sixc', 'Omnistead', 'subagent', 'annex', 'sixc', 'later'],
-  ['fivec', 'Omnistead', 'subagent', 'annex', 'fivec', 'later'],
-  ['ready', 'Omnistead', 'subagent', 'reviewer', null, 'later'],
+  ['phases', 'Omnistead', 'subagent', 'annex', 'phaseS', 'later'],
+  ['ready', 'Omnistead', 'subagent', 'reviewer', null, null],
   ['content', 'Omnistead', 'subagent', 'reviewer', null, 'later'],
   ['reminders', 'Omnistead', 'session', null, null, null],
 ];
@@ -441,11 +452,19 @@ const JOBS = { steward: ['Merge', 'ready work, one at a time'], adviser: ['Revie
 
 // Illustrative data for the public edition: generic work, no internal names.
 const DEMO = {
-  phasea: ['New inbox, three panes', 'Sample data for demo firms', 'List template for every app'],
-  payroll: ['Paged lists for every run', 'Bank file for one payment run'], phasep: ['Encrypt the event archive', 'Release checks and a runbook'],
-  app: ['Payment email names the add-on', 'Queue shows who is waiting'], site: ['FAQ: single sign-on', 'Pricing page, phone layout'],
-  method: ['Ask: one caveat, not two', 'Factors for 2026'], api: ['Journey tests green', 'Sign-in test notes'],
-  reviewer: ['Filed: welcome guide wording', 'Filed: a missing test'], steward: ['Merged: one track', 'Staging is up to date'],
+  phasea: ['Clearer agent board', 'Price book for quotes', 'Sample data, demo firms'],
+  payroll: ['Payslips in one list', 'Bank file for one pay run'], phasep: ['Backup restore drill', 'Release checks'],
+  q9: ['Faster long lists', 'Load test, ten times'], fivec: ['Calendar and email', 'Sign-in from a directory'],
+  q1: ['Project plans and time', 'Margin on every project'], q11: ['Match old records', 'Bring files across'],
+  q5: ['Holiday rules, checked', 'Starter and leaver lists'], q28: ['Meeting notes, tidied', 'One shared inbox'],
+  a2: ['Bid answers, drafted', 'Signing on a phone'], q30: ['Simpler access review', 'Evidence in one place'],
+  e3: ['Year-end pack, drafted', 'Figures that trace back'], f3: ['Quarterly update', 'Dates not to miss'],
+  q28b: ['Carbon targets, a plan', 'Supplier figures'], q31: ['Near-miss, by phone', 'Follow-ups in one list'],
+  ui1: ['Charts, phone size', 'Cleaner boards'], ui2: ['Dark mode, every page', 'Tidier invoice screens'],
+  app: ['Clearer review queue', 'Figure tiles, one look'], site: ['New colours everywhere', 'Sector pages, phone'],
+  method: ['Sharper review notes', 'Factors for 2026'], api: ['Journey tests green', 'Faster full checks'],
+  reviewer: ['Filed: a missing test', 'Filed: a slow query'], steward: ['Merged: one at a time', 'Every check is green'],
+  auditor: ['Walked the customer path', 'Filed: a label cut off'], ready: ['Launch checklist', 'Guides, up to date'],
 };
 
 let SNAP = window.TEAM_SNAP0 || null;
@@ -466,7 +485,7 @@ function buildState() {
     let status = 'idle';
     if (until) status = 'idle';
     else if (s && s.stopped) status = 'blocked';
-    else if (cast === 'temi' || cast === 'steward' || cast === 'omnchat') status = 'working';
+    else if (cast === 'temi' || cast === 'steward' || cast === 'omnchat' || (cast === 'phasea' && MODE !== 'private')) status = 'working';
     else if (age != null) status = age < 120 ? 'working' : age < 360 ? 'thinking' : 'idle';
     else if (MODE !== 'private') status = ['working', 'thinking', 'working', 'idle'][(i + Math.floor(tick / 20)) % 4];
     if (cast === 'q9' && s && s.stopped) status = 'blocked';
@@ -483,7 +502,7 @@ function buildState() {
     if (cast === 'temi') { const n = (window.TEAM_WAITING || []).length; tool = null; target = null; }
     let goal = null;
     if (cast === 'temi') goal = { text: MODE === 'private' ? ((window.TEAM_WAITING || []).length + ' things waiting on you') : 'Runs the team', source: 'title', done: null, total: null };
-    else if (until) goal = { text: 'Paused until ' + until + (s && s.commit ? ' · last: ' + short(s.commit, 80) : ''), source: 'title', done: null, total: null };
+    else if (until) goal = { text: (until === 'later' ? 'Quiet for now' : 'Paused until ' + until) + (s && s.commit ? ' · last: ' + short(s.commit, 80) : ''), source: 'title', done: null, total: null };
     else if (s && s.stopped) goal = { text: short(s.status || s.commit, 140), source: 'title', done: null, total: null };
     else if (MODE === 'private' && s && (s.status || s.commit)) goal = { text: short(s.status || s.commit, 140), source: 'title', done: null, total: null };
     else if (JOBS[cast]) goal = { text: JOBS[cast][1], source: 'title', done: null, total: null };
@@ -525,6 +544,24 @@ window.fetch = (u, o) => {
 
 // What each agent is for (shown in the sidebar's detail card)
 window.TEAM_INFO = {
+  auditor: ['Uses the product as a customer would and files what looks wrong.', '', ''],
+  payroll: ['Builds pay runs and payslips.', '', ''],
+  phasep: ['Gets releases safely out of the door.', '', ''],
+  q9: ['Keeps it fast for very large organisations.', '', ''],
+  fivec: ['Links it to the other tools a company uses.', '', ''],
+  q1: ['Builds projects, time and margins.', '', ''],
+  q11: ['Moves a company in from its old systems.', '', ''],
+  q5: ['Builds people records, leave and the rules around them.', '', ''],
+  q28: ['Builds messages, meetings and customer service.', '', ''],
+  a2: ['Builds bids, contracts, signing and onboarding.', '', ''],
+  q30: ['Builds the tools that prove a company is secure.', '', ''],
+  e3: ['Builds year-end accounts and company tax.', '', ''],
+  f3: ['Builds personal tax and its quarterly updates.', '', ''],
+  q28b: ['Builds carbon targets, evidence and assurance.', '', ''],
+  q31: ['Builds incident reports and safety checks.', '', ''],
+  ui1: ['Reworks the work and sales screens, page by page.', '', ''],
+  ui2: ['Reworks the money and people screens, page by page.', '', ''],
+  ready: ['Writes the launch checklists and guides.', '', ''],
   steward: ['Merges finished work once every check passes.', 'Every few hours', ''], watch: ['Looks for stuck work and reports each evening.', 'Twice a day', ''],
   reviewer: ['Reviews the code every day and files issues.', 'Daily', ''], phasea: ['The primary builder.', 'Every few hours', ''],
 };
@@ -587,6 +624,17 @@ const CAST = {
   q11: { first: 'Move-in', name: 'Move-in builder', title: 'Move-in builder', look: { skin: SK.b, hair: '#6e4426', style: 'side', shirt: INK, top: 'jacket', topC: '#4a4a56', mug: INK } },
   sixc: { first: 'Analytics', name: 'Analytics builder', title: 'Analytics builder', look: { skin: SK.c, hair: '#5a3a5e', style: 'messy', shirt: STONE, top: 'cardigan', topC: COB, mug: PERI } },
   fivec: { first: 'Connect', name: 'Connectors builder', title: 'Connectors builder', look: { skin: SK.d, hair: '#2a1d16', style: 'shaggy', shirt: PERI, top: 'top', mug: COB } },
+  q5: { first: 'People', name: 'People builder', title: 'People builder', look: { skin: SK.e, hair: '#141012', style: 'bun', shirt: STONE, top: 'blazer', topC: COB, mug: SAF } },
+  q28: { first: 'Comms', name: 'Communications builder', title: 'Communications builder', look: { skin: SK.a, hair: '#6e4426', style: 'wavy', glasses: 'round', glassC: INK, shirt: PERI, top: 'cardigan', topC: INK, mug: COB } },
+  a2: { first: 'Sales', name: 'Sales builder', title: 'Sales builder', look: { skin: SK.g, hair: '#141010', style: 'buzz', facial: 'goatee', facialC: '#141010', shirt: SAF, top: 'suit', topC: INK, tie: COB, mug: STONE } },
+  q30: { first: 'Trust', name: 'Trust builder', title: 'Trust builder', look: { skin: SK.c, hair: '#1b1b1f', style: 'slick', shirt: INK, top: 'jacket', topC: '#2d3a6b', mug: PERI } },
+  e3: { first: 'Accounts', name: 'Accounts builder', title: 'Accounts builder', look: { skin: SK.b, hair: '#8f8f96', style: 'neat', older: true, glasses: 'rect', glassC: '#6b3d22', shirt: STONE, top: 'vest', topC: COB, tie: AMB, mug: AMB } },
+  f3: { first: 'Tax', name: 'Tax builder', title: 'Tax builder', look: { skin: SK.d, hair: '#2a1d16', style: 'curlylong', shirt: AMB, top: 'cardigan', topC: INK, mug: SAF } },
+  q28b: { first: 'Carbon', name: 'Carbon builder', title: 'Carbon builder', look: { skin: SK.f, hair: '#151010', style: 'curlybob', shirt: '#7ab86a', top: 'top', mug: STONE } },
+  q31: { first: 'Safety', name: 'Safety builder', title: 'Safety builder', look: { skin: SK.a, hair: '#b5432c', style: 'short', facial: 'stubble', shirt: '#f07c2a', top: 'work', mug: SAF } },
+  ui1: { first: 'Design', name: 'Design builder', title: 'Design builder', look: { skin: SK.b, hair: '#5a3a5e', style: 'bob', shirt: PERI, top: 'sweater', topC: SAF, mug: COB } },
+  ui2: { first: 'Screens', name: 'Screens builder', title: 'Screens builder', look: { skin: SK.e, hair: '#1a1210', style: 'curly', shirt: COB, top: 'polo', short: true, mug: PERI } },
+  auditor: { first: 'Auditor', name: 'Product auditor', title: 'Product auditor', look: { skin: SK.d, hair: '#3a2a1e', style: 'ponytail', glasses: 'round', glassC: INK, shirt: STONE, top: 'blazer', topC: AMB, mug: COB } },
   x1: { name: 'Helper', title: 'Helper', look: { skin: SK.b, hair: '#1b1b1f', style: 'spiky', shirt: SAF, short: true, mug: INK } },
   x2: { name: 'Helper', title: 'Helper', look: { skin: SK.a, hair: '#e9e1d2', style: 'bun', older: true, shirt: PERI, top: 'cardigan', topC: INK, mug: PINK } },
   x3: { name: 'Helper', title: 'Helper', look: { skin: SK.d, hair: '#22170f', style: 'slick', shirt: STONE, tie: COB, mug: LIME } },
@@ -602,13 +650,13 @@ const SCOUT_QUIPS = ['How is it going?', 'No half jobs.', 'Best in the market.',
 
 const POOLS = {
   top: ['app', 'reminders', 'site', 'method', 'api', 'r3'],
-  research: ['steward', 'watch', 'reviewer'],
-  builder: ['phasea', 'payroll', 'phasep', 'phases', 'q9'],
+  research: ['steward', 'watch', 'reviewer', 'auditor'],
+  builder: ['phasea', 'payroll', 'phasep', 'q9', 'fivec'],
   reviewer: ['ready', 'content'],
   debugger: ['x6', 'x7'],
   plan: ['omnchat', 'scochat'],
   guide: ['x8', 'x9'],
-  annex: ['q1', 'q11', 'sixc', 'fivec', 'x1', 'x2', 'x3', 'x4', 'x5'],
+  annex: ['q1', 'q11', 'q5', 'q28', 'a2', 'q30', 'e3', 'f3', 'q28b', 'q31', 'ui1', 'ui2', 'sixc', 'phases', 'x1', 'x2', 'x3', 'x4', 'x5'],
 };
 POOLS.codex = POOLS.annex.slice();
 
@@ -635,17 +683,17 @@ window.AO_THEME = {
   slots: {
     scout: 'temi', recep: 'desk',
     pairFront: 'app', pairBack: 'reminders', duo: ['site', 'method'], row1: ['api', 'r3'], row2: ['ready', 'content'],
-    acc: ['steward', 'watch', 'reviewer'], conf: ['omnchat', 'scochat'],
-    annexHead: ['q1', 'q11', 'sixc'],
-    annexExtras: ['fivec', 'x1', 'x2', 'x3', 'x4', 'x5', 'x6', 'x7'],
-    crew: ['payroll', 'phasep', 'phases', 'q9'], foreman: 'phasea',
+    acc: ['steward', 'watch', 'reviewer', 'auditor'], conf: ['omnchat', 'scochat'],
+    annexHead: ['q1', 'q11', 'q5', 'q28', 'a2', 'q30', 'e3', 'f3', 'q28b', 'q31', 'ui1', 'ui2', 'sixc', 'phases'],
+    annexExtras: ['x1', 'x2', 'x3', 'x4', 'x5', 'x6', 'x7'],
+    crew: ['payroll', 'phasep', 'q9', 'fivec'], foreman: 'phasea',
   },
   props: {
     temi: [['bossMug', 40, 'nosip'], ['plant', 47], ['papers', 22]],
     site: [['flowers', 27]], method: [['papers', 20]], adviser: [['plant', 30]], content: [['cat', 26]], ready: [['candyJar', 26]], steward: [['papers', 24]],
     phasea: [['papers', 30], ['mug', 38, 'nosip']], omnchat: [['papers', 22]],
   },
-  labels: { acc: 'Checkers', annex: 'Annex', crew: 'Workshop', conf: 'Assistants', kitchen: 'Kitchen', foreman: 'Primary' },
+  labels: { acc: 'Checkers', annex: 'Build floor', crew: 'Workshop', conf: 'Assistants', kitchen: 'Kitchen', foreman: 'Primary' },
   recepNote: 'Not an agent. Holds anything waiting for a person.',
   glyphs: {
     big: { S: ['.####', '#....', '#....', '.###.', '....#', '....#', '####.'], P: ['####.', '#...#', '#...#', '####.', '#....', '#....', '#....'] },
@@ -660,11 +708,11 @@ window.AO_THEME = {
 };
 })();
 </script><script>(() => { const T = window.AO_THEME; if (!T) return;
-const N = { steward:['Steward','Merge steward'], desk:['Desk','Front desk'], app:['App','App builder'], site:['Site','Site builder'], method:['Methods','Methods builder'], api:['API','API builder'], adviser:['Adviser','Adviser'], scochat:['Assistant','Assistant'],
- watch:['Watch','Build watch'], reviewer:['Reviewer','Code reviewer'], ready:['Docs','Docs writer'], content:['Content','Content writer'], omnchat:['Assistant','Assistant'], reminders:['Reminders','Reminders'],
+const N = { steward:['Steward','Merge steward'], desk:['Desk','Front desk'], app:['App','App builder'], site:['Site','Site builder'], method:['Methods','Methods builder'], api:['API','API builder'], adviser:['Adviser','Adviser'], scochat:['Advisor','Scopterra assistant'],
+ watch:['Watch','Build watch'], reviewer:['Reviewer','Code reviewer'], ready:['Docs','Docs writer'], content:['Content','Content writer'], omnchat:['Planner','Omnistead assistant'], reminders:['Reminders','Reminders'],
  phasea:['Primary','Primary builder'], payroll:['Payroll','Payroll builder'], phasep:['Release','Release builder'], phases:['SaaS','SaaS builder'], q9:['Scale','Scale builder'], q1:['Projects','Projects builder'], q11:['Move-in','Move-in builder'], sixc:['Analytics','Analytics builder'], fivec:['Connect','Connectors builder'] };
 for (const [k, [f, n]] of Object.entries(N)) if (T.cast[k]) { T.cast[k].first = f; T.cast[k].name = n; }
-T.labels.annex = 'Annex'; T.labels.foreman = 'Primary';
+T.labels.annex = 'Build floor'; T.labels.foreman = 'Primary';
 T.recepNote = 'Holds anything waiting for a person.';
 })();
 </script><script>/* Agent Office engine: https://github.com/yasharya1/agent-office
@@ -1595,7 +1643,8 @@ function buildLayout(W) {
   const ax = ac0 + Math.floor((ACC_W - (2 * DESK + 4)) / 2);
   seat(SLOT.acc[0], SLOT.acc[0], 'desk', ax, DESK, D1, laneA);
   seat(SLOT.acc[1], SLOT.acc[1], 'desk', ax + DESK + 4, DESK, D1, laneA, { gx: ax + 2 * DESK + 8 });
-  seat(SLOT.acc[2], SLOT.acc[2], 'desk', ac0 + ((ACC_W - DESK) >> 1), DESK, D2, laneB);
+  seat(SLOT.acc[2], SLOT.acc[2], 'desk', SLOT.acc[3] ? ax : ac0 + ((ACC_W - DESK) >> 1), DESK, D2, laneB);
+  if (SLOT.acc[3]) seat(SLOT.acc[3], SLOT.acc[3], 'desk', ax + DESK + 4, DESK, D2, laneB, { gx: ax + 2 * DESK + 8 });
   lay.acc = { x0: ac0, x1: kx0, ax };
   // conference room: Plan agents (SLOT.conf), then Temps; the rest wrap into extra desks in the annex
   const cf = lay.rooms.conf;
