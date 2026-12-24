@@ -1,3 +1,3 @@
-Temi Ogunfusika · temifusika.com (v20)
-index.html, assets/ (fonts, images, site.js), film.mp4 + poster.jpg (42-second film), og-image.png, tech pack PDF.
-Deploys from GitHub main to Vercel (project "temi"). Revised 1 Nov 2026.
+Temi Ogunfusika · temifusika.com (v33)
+index.html, assets/ (fonts, images, site.js), og-image.png. film.mp4, poster.jpg and the tech pack PDF are kept but no longer linked (November wording).
+Deploys from GitHub main to Vercel (project "temi"). Revised 24 Dec 2026.
